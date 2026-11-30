@@ -1,0 +1,2 @@
+# 改行コードをLFにそろえる（WindowsのPCで書いて、LinuxのVPSで動かすため）
+* text=auto eol=lf

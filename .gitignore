@@ -1,0 +1,12 @@
+# パスワードが入る設定ファイル（見本の config.sample.php だけを上げる）
+config/config.php
+
+# 動かすと自動でできるもの（ロックファイル、メールのログ）
+var/
+
+# エディタやOSが作るファイル
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
