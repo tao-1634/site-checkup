@@ -1,6 +1,6 @@
 <?php
 // サポート期限（endoflife.date）と WordPress のバージョンの一覧を取ってくる（1日1回）
-// 例：15 3 * * * php /var/www/kenshin/cron/update_cache.php
+// 例：15 3 * * * php /var/www/checkup/cron/update_cache.php
 // 失敗した日は、前の日のデータをそのまま使う（設計書 2章）
 declare(strict_types=1);
 require __DIR__ . '/../src/bootstrap.php';

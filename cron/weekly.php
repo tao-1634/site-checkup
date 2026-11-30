@@ -1,6 +1,6 @@
 <?php
 // 週1回のまとめメール
-// 例：0 9 * * 1 php /var/www/kenshin/cron/weekly.php   （毎週月曜の9時）
+// 例：0 9 * * 1 php /var/www/checkup/cron/weekly.php   （毎週月曜の9時）
 declare(strict_types=1);
 require __DIR__ . '/../src/bootstrap.php';
 cli_only();

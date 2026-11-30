@@ -1,6 +1,6 @@
 <?php
 // 5分ごとの死活監視（cron で動かす）
-// 例：*/5 * * * * php /var/www/kenshin/cron/check.php
+// 例：*/5 * * * * php /var/www/checkup/cron/check.php
 declare(strict_types=1);
 require __DIR__ . '/../src/bootstrap.php';
 cli_only();

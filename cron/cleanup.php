@@ -1,6 +1,6 @@
 <?php
 // 古い死活監視の結果を消す（1日1回）。checks は5分ごとに増えるので、30日分だけ残す（日数は仮）
-// 例：30 3 * * * php /var/www/kenshin/cron/cleanup.php
+// 例：30 3 * * * php /var/www/checkup/cron/cleanup.php
 declare(strict_types=1);
 require __DIR__ . '/../src/bootstrap.php';
 cli_only();

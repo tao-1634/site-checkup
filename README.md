@@ -57,11 +57,11 @@ site-checkup/
 2. DBとテーブルを作る（PowerShell で）
 
    ```powershell
-   C:\xampp\mysql\bin\mysql.exe -u root -e "CREATE DATABASE kenshin CHARACTER SET utf8mb4"
+   C:\xampp\mysql\bin\mysql.exe -u root -e "CREATE DATABASE checkup CHARACTER SET utf8mb4"
    ```
 
    ```powershell
-   Get-Content sql\schema.sql -Encoding UTF8 | C:\xampp\mysql\bin\mysql.exe -u root kenshin
+   Get-Content sql\schema.sql -Encoding UTF8 | C:\xampp\mysql\bin\mysql.exe -u root checkup
    ```
 
 3. `sql/users.sample.sql` をコピーして、`CHANGE_ME_WEB` と `CHANGE_ME_CRON` を自分で作ったパスワードに置きかえ、実行する
@@ -102,11 +102,11 @@ site-checkup/
 - crontab の例（Apache とは別の、cron 用の Linux ユーザーで動かす）
 
   ```text
-  */5 * * * * php /var/www/kenshin/cron/check.php
-  */5 * * * * php /var/www/kenshin/cron/scan.php
-  15 3 * * * php /var/www/kenshin/cron/update_cache.php
-  30 3 * * * php /var/www/kenshin/cron/cleanup.php
-  0 9 * * 1 php /var/www/kenshin/cron/weekly.php
+  */5 * * * * php /var/www/checkup/cron/check.php
+  */5 * * * * php /var/www/checkup/cron/scan.php
+  15 3 * * * php /var/www/checkup/cron/update_cache.php
+  30 3 * * * php /var/www/checkup/cron/cleanup.php
+  0 9 * * 1 php /var/www/checkup/cron/weekly.php
   ```
 
 ---

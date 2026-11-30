@@ -1,7 +1,7 @@
 <?php
 // 健康診断（cron で5分ごとに動かす）
 // 前回の診断から1日たったサイトと、「今すぐ診断」が押されたサイトだけを診断する。
-// 例：*/5 * * * * php /var/www/kenshin/cron/scan.php
+// 例：*/5 * * * * php /var/www/checkup/cron/scan.php
 declare(strict_types=1);
 require __DIR__ . '/../src/bootstrap.php';
 cli_only();

@@ -44,7 +44,7 @@ function start_session(): void
     }
     $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
     ini_set('session.use_strict_mode', '1');   // 知らないセッションIDを受け付けない
-    session_name('KENSHIN');
+    session_name('CHECKUP');
     session_set_cookie_params([
         'lifetime' => 0,
         'path'     => '/',

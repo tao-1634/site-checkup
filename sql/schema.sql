@@ -1,6 +1,6 @@
 -- サイトの健康診断：テーブルを作るSQL
 -- MariaDB でも MySQL でも動くように書いてある（どちらを使うかは未決定のため）。
--- 使い方：mysql -u root -p kenshin < sql/schema.sql
+-- 使い方：mysql -u root -p checkup < sql/schema.sql
 
 SET NAMES utf8mb4;
 

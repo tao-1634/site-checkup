@@ -8,11 +8,11 @@ return [
     'timezone' => 'Asia/Tokyo',
 
     'db' => [
-        'dsn'  => 'mysql:host=127.0.0.1;port=3306;dbname=kenshin;charset=utf8mb4',
+        'dsn'  => 'mysql:host=127.0.0.1;port=3306;dbname=checkup;charset=utf8mb4',
         // Web画面用のDBユーザー（できることを少なくしてある）
-        'web'  => ['user' => 'kenshin_web',  'pass' => 'CHANGE_ME_WEB'],
+        'web'  => ['user' => 'checkup_web',  'pass' => 'CHANGE_ME_WEB'],
         // cron用のDBユーザー
-        'cron' => ['user' => 'kenshin_cron', 'pass' => 'CHANGE_ME_CRON'],
+        'cron' => ['user' => 'checkup_cron', 'pass' => 'CHANGE_ME_CRON'],
     ],
 
     // 外のサイトにアクセスするときの設定（SSRF対策の一部）
