@@ -5,7 +5,8 @@
 
 - 状態：自分のPC（ローカル）で書いて、動作を確認した段階。サーバー（さくらのVPS）にはまだ置いていない
 - 動作確認した環境：Windows 11 / XAMPP の PHP 8.2.12 / MariaDB 10.4.32（XAMPP付属。試験用に別のフォルダとポートで起動）／2026-11-24
-- 本番の予定：Ubuntu Server 24.04 LTS / Apache / PHP 8.3 / MariaDB または MySQL（未決定。どちらでも動くSQLにしてある）
+- 本番の予定：Ubuntu Server 24.04 LTS / Apache / PHP 8.3 / MySQL 8.4 LTS（2026-11-24 に MySQL に決定。Ubuntu 標準の 8.0 はサポートが終わっているので、MySQL 公式の APT リポジトリから 8.4 を入れる予定。24.04 で入れられるかは構築のときに確かめる）
+  - SQL は MariaDB でも動くように書いてある（自分の PC の確認は XAMPP の MariaDB で行った）
 
 ---
 
