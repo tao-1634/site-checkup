@@ -3,6 +3,8 @@
 // Web画面は scan_requested_at に時刻を入れるだけ。実際の診断は cron が行う。
 // （Web画面用のDBユーザーに、診断結果を書きこむ権限を持たせないため）
 declare(strict_types=1);
+
+const SCAN_REQUEST_INTERVAL = 600; // 前の診断から10分たつまでは受け付けない（仮。2026-12-07 に1時間から変更）
 require __DIR__ . '/../src/bootstrap.php';
 start_session();
 $userId = require_login();
@@ -22,8 +24,8 @@ if ($site === false) {
     exit('サイトが見つかりません。');
 }
 
-if ($site['last_scan'] !== null && strtotime($site['last_scan']) > time() - 3600) {
-    flash('「今すぐ診断」は1時間に1回までです。');
+if ($site['last_scan'] !== null && strtotime($site['last_scan']) > time() - SCAN_REQUEST_INTERVAL) {
+    flash('「今すぐ診断」は10分に1回までです。');
 } else {
     $db->prepare('UPDATE sites SET scan_requested_at = ? WHERE id = ? AND user_id = ? AND scan_requested_at IS NULL')
        ->execute([now(), $id, $userId]);
