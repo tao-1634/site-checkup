@@ -116,7 +116,11 @@ function notify_if_state_changed(PDO $db, array $site): void
     }
     $labels = ['ok' => '正常に戻りました', 'slow' => '表示が遅くなっています', 'fail' => 'つながらなくなっています'];
     $subject = "【{$site['name']}】" . $labels[$state];
-    $body = character_line($state, null) . "\n\n"
+    // セリフは画面と同じになるように、最新の診断の判定（A〜E）を渡す。まだ診断していなければ null
+    $st = $db->prepare('SELECT grade FROM scans WHERE site_id = ? ORDER BY scanned_at DESC LIMIT 1');
+    $st->execute([(int)$site['id']]);
+    $grade = $st->fetchColumn();
+    $body = character_line($state, $grade === false ? null : (string)$grade) . "\n\n"
         . "サイト：{$site['name']}\n"
         . "URL：{$site['url']}\n"
         . '時刻：' . now() . "\n";
