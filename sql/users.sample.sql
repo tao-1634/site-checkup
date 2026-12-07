@@ -15,6 +15,7 @@ GRANT SELECT                          ON checkup.findings       TO 'checkup_web'
 GRANT SELECT, INSERT, DELETE          ON checkup.login_attempts TO 'checkup_web'@'localhost';
 GRANT SELECT                          ON checkup.eol_cache      TO 'checkup_web'@'localhost';
 GRANT SELECT                          ON checkup.wp_versions    TO 'checkup_web'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE  ON checkup.password_resets TO 'checkup_web'@'localhost';  -- 2026-12-07 追加
 
 -- ■ cron用：結果の書き込み。sites は決まった列だけ更新できる
 GRANT SELECT                          ON checkup.users          TO 'checkup_cron'@'localhost';

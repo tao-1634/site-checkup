@@ -106,3 +106,20 @@ CREATE TABLE IF NOT EXISTS wp_versions (
   fetched_at  DATETIME      NOT NULL,
   PRIMARY KEY (version)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- パスワード再設定の受付（2026-12-07 追加）
+-- トークンそのものは保存せず、SHA-256 のハッシュだけを保存する（DBが漏れても、そのままでは使えないようにするため）
+CREATE TABLE IF NOT EXISTS password_resets (
+  id            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id       INT UNSIGNED    NOT NULL,
+  token_hash    CHAR(64)        NOT NULL,   -- hash('sha256', トークン)
+  requested_ip  VARCHAR(45)     NOT NULL,
+  created_at    DATETIME        NOT NULL,
+  expires_at    DATETIME        NOT NULL,   -- 30分で切れる（仮）
+  used_at       DATETIME        NULL,       -- 使った、または新しい受付で無効にした時刻
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_resets_token (token_hash),
+  KEY idx_resets_user (user_id, created_at),
+  KEY idx_resets_ip (requested_ip, created_at),
+  CONSTRAINT fk_resets_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

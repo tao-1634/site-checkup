@@ -27,10 +27,15 @@ return [
     // 応答がこれ以上かかったら「遅い」（ミリ秒。3秒は仮）
     'slow_ms' => 3000,
 
+    // このサイトのURL（最後の / なし）。パスワード再設定のメールに入れるリンクに使う。
+    // 届いたアクセスの Host ヘッダーは使わない（書きかえられると、偽のサイトへのリンクを送らされるため）
+    'base_url' => 'http://localhost/site-checkup/public',
+
     // メール。enabled が false の間は送らずに、log_file に書くだけ
+    // true にすると mb_send_mail で送る。サーバーでは msmtp を通して Gmail から送る（README の「メールの送信」）
     'mail' => [
         'enabled'  => false,
-        'from'     => '',
+        'from'     => '',   // msmtp で送るときは、msmtp に設定した Gmail のアドレスと同じにする
         'log_file' => __DIR__ . '/../var/mail.log',
     ],
 

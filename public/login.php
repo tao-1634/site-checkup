@@ -71,6 +71,7 @@ page_header('ログイン');
     <label>パスワード<input type="password" name="password" required autocomplete="current-password"></label>
     <button>ログイン</button>
   </form>
+  <p><a href="forgot.php">パスワードを忘れたとき</a></p>
   <p>はじめての方は <a href="register.php">新規登録</a></p>
 </section>
 <?php

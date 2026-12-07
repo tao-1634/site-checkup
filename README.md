@@ -16,6 +16,7 @@
 site-checkup/
 ├─ public/        ← Apache の公開フォルダ（DocumentRoot）にするのはここだけ
 │   ├─ login.php / register.php / logout.php   ログイン・新規登録・ログアウト
+│   ├─ forgot.php / reset.php   パスワードの再設定（メールでリンクを送る）
 │   ├─ index.php        サイト一覧（状態、A〜E判定、キャラの一言）
 │   ├─ site_add.php     サイトの登録
 │   ├─ site_verify.php  所有の確認
@@ -34,7 +35,7 @@ site-checkup/
 │   ├─ eol.php          サポート期限・WordPressのバージョンの取得と判定
 │   ├─ advice.php       指摘ごとの「なぜ危ない・どう直す」の文
 │   ├─ character.php    キャラのセリフ
-│   └─ notify.php       メール（今はファイルに書くだけ）
+│   └─ notify.php       メール（mail.enabled が true なら送る。false ならファイルに書くだけ）
 ├─ cron/          ← cron で動かすスクリプト（ブラウザからは動かない）
 │   ├─ check.php        5分ごと：死活監視
 │   ├─ scan.php         5分ごと：診断が必要なサイトだけ診断する
@@ -111,6 +112,77 @@ site-checkup/
 
 ---
 
+## メールの送信（Gmail ＋ msmtp）
+
+さくらのVPSは、外向きの25番ポートがふさがれている（OP25B）。ドメインもないので、VPSから直接は送らない。
+**サイト専用の Gmail アカウント**から、587番ポート（ログインしてから送る入口）で送ってもらう。
+
+```text
+PHP（mb_send_mail） → msmtp（VPSの中の小さな中継ソフト） → smtp.gmail.com:587 → 相手のメールボックス
+```
+
+### 1. Gmail の準備（本人がブラウザでやる）
+1. サイト専用の Gmail アカウントを作る（ふだん使いのアカウントは使わない）
+2. 2段階認証をオンにする
+3. 「アプリパスワード」を発行する。16文字のパスワードが出るので、そのまま 3. で使う
+   - アプリパスワードは記録・スライド・Notion に書かない。Google のパスワードを変えると無効になる
+
+### 2. msmtp を入れる（VPSで）
+```bash
+sudo apt install msmtp ca-certificates
+```
+
+### 3. `/etc/msmtprc` を作る（パスワードの部分は本人が入力する）
+```text
+defaults
+auth           on
+tls            on
+tls_trust_file /etc/ssl/certs/ca-certificates.crt
+syslog         LOG_MAIL
+
+account        gmail
+host           smtp.gmail.com
+port           587
+from           （サイト専用のGmailアドレス）
+user           （同じアドレス）
+password       （アプリパスワード）
+
+account default : gmail
+```
+
+パスワードが入るので、読める人をしぼる（Apache の www-data と cron のユーザーだけが読めるグループにする）。
+```bash
+sudo groupadd mailsend
+sudo usermod -aG mailsend www-data
+sudo usermod -aG mailsend （cron用のユーザー）
+sudo chown root:mailsend /etc/msmtprc
+sudo chmod 640 /etc/msmtprc
+```
+
+### 4. PHP が msmtp を使うようにする
+`/etc/php/8.3/apache2/conf.d/99-msmtp.ini` と `/etc/php/8.3/cli/conf.d/99-msmtp.ini` に1行書く。
+```ini
+sendmail_path = "/usr/bin/msmtp -t"
+```
+```bash
+sudo systemctl restart apache2
+```
+
+### 5. `config/config.php` を変える
+- `mail.enabled` を `true`、`mail.from` を Gmail のアドレスにする
+- `base_url` を本番のURLにする（パスワード再設定のリンクに使う）
+
+### 6. 試す
+1. 自分のアドレスあてに、msmtp だけで送ってみる
+2. 届いたら、サイトの「パスワードを忘れたとき」から送ってみる
+3. 届かないときは `journalctl -t msmtp` でエラーを見る（535 ならアプリパスワードの間違い）
+
+### 気をつけること
+- 1日に送れる数には上限がある。個人の Gmail は 1日500通 とよく書かれているが、Google 自身のページでは確認できていない（未確認）。この授業で使う量なら足りるはず（推測）
+- 送り主は Gmail のアドレスになる。受け取った側で迷惑メールに入ることがある
+
+---
+
 ## 動作確認でやったこと（2026-11-24、上の環境で）
 
 | 確かめたこと | 結果 |
@@ -134,7 +206,8 @@ site-checkup/
 
 ## まだやっていないこと
 
-- メールの実際の送信（送り方が未決定。今は `var/mail.log` に書くだけ）
+- メールの実際の送信：送り方は Gmail ＋ msmtp に決めた（2026-12-07）。VPSでの設定と、実際に届くかの確認はまだ
+- パスワード再設定：コードは書いた（2026-12-07）。画面での動作確認はまだ
 - 本番（Ubuntu 24.04 のVPS）での動作確認、DBユーザーの権限で CASCADE の削除が通るかの確認
 - Apache の `Server` ヘッダーに、Ubuntu / AlmaLinux の名前が実際にどう出るかの確認
 - キャラの見た目、デザイン
